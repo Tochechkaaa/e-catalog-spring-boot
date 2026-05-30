@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Електронний каталог</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Електронний каталог товарів</h1>
+            <nav>
+                <button id="show-login-button" class="btn">Вхід</button>
+                <button id="goto-admin-panel-button" class="btn" style="display:none;">Адмін панель</button>
+                <button id="logout-button" class="btn" style="display:none;">Вихід</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Login Panel -->
+        <section id="login-panel" style="display:none;">
+            <h2>Вхід в систему</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Ім'я користувача:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Увійти</button>
+                <button type="button" id="cancel-login-button" class="btn">Скасувати</button>
+            </form>
+        </section>
+
+        <!-- Catalog View -->
+        <section id="catalog-view">
+            <div class="catalog-container">
+                <aside class="sidebar">
+                    <h3>Категорії</h3>
+                    <ul id="category-tree"></ul>
+                </aside>
+                <div class="main-content">
+                    <h2 id="catalog-title">Всі товари</h2>
+                    <div id="product-list" class="product-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Panel -->
+        <section id="product-detail-panel" style="display:none;">
+            <button id="back-to-catalog-button" class="btn">← Назад до каталогу</button>
+            <div id="product-detail-content"></div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" style="display:none;">
+            <button id="back-to-products-button" class="btn">← Назад до каталогу</button>
+            <h2>Адміністративна панель</h2>
+
+            <div id="admin-categories-section">
+                <h3>Управління категоріями</h3>
+                <form id="category-form">
+                    <h4>Додати/Редагувати категорію</h4>
+                    <input type="hidden" id="categoryId" name="categoryId">
+                    <div class="form-group">
+                        <label for="categoryName">Назва категорії:</label>
+                        <input type="text" id="categoryName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryParentId">Батьківська категорія:</label>
+                        <select id="categoryParentId" name="parentId">
+                            <option value="">-- Без батьківської --</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="save-category-button" class="btn btn-primary">Зберегти категорію</button>
+                    <button type="button" id="cancel-edit-category-button" class="btn" style="display:none;">Скасувати</button>
+                </form>
+                <h4>Список категорій:</h4>
+                <ul id="admin-category-list"></ul>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <div id="admin-products-section">
+                <h3>Управління товарами</h3>
+                <form id="product-form">
+                    <h4>Додати/Редагувати товар</h4>
+                    <input type="hidden" id="productId" name="productId">
+                    <div class="form-group">
+                        <label for="productName">Назва товару:</label>
+                        <input type="text" id="productName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Опис:</label>
+                        <textarea id="productDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Ціна (грн):</label>
+                        <input type="number" id="productPrice" name="price" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="productImageUrl">URL зображення:</label>
+                        <input type="url" id="productImageUrl" name="imageUrl" placeholder="http://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategoryId">Категорія:</label>
+                        <select id="productCategoryId" name="categoryId" required>
+                            <option value="">-- Оберіть категорію --</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="save-product-button" class="btn btn-primary">Зберегти товар</button>
+                    <button type="button" id="cancel-edit-product-button" class="btn" style="display:none;">Скасувати</button>
+                </form>
+                <h4>Список товарів:</h4>
+                <div class="form-group">
+                    <label for="admin-product-filter-category">Фільтр за категорією:</label>
+                    <select id="admin-product-filter-category">
+                        <option value="">-- Всі категорії --</option>
+                    </select>
+                </div>
+                <ul id="admin-product-list"></ul>
+                <div id="admin-product-pagination" style="margin-top:15px; text-align:center;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Електронний каталог</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
